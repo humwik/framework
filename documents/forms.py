@@ -12,7 +12,23 @@ class DocumentForm(forms.ModelForm):
             "created_date": "Дата создания",
         }
         widgets = {
+            "template": forms.Select(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Выберите шаблон",
+                }
+            ),
+            "user": forms.Select(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Выберите пользователя",
+                }
+            ),
             "created_date": forms.DateInput(
-                attrs={"type": "date", "class": "form-control"}
+                attrs={
+                    "type": "date",
+                    "class": "form-control",
+                    "placeholder": "Выберите дату",
+                }
             ),
         }
