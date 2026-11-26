@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if document %}Документ №{{ document.id }} – Doc Templates{% else %}Документ не найден – Doc Templates{% endif %}{% endblock %}
+{% block content %}
+ {% if document %}
+ <div class="card">
+  <div class="card-body">
+   <h1 class="card-title">Документ №{{ document.id }}</h1>
+   <p class="card-text"><strong>Шаблон:</strong> {{ document.template.title }}</p>
+   <p class="card-text"><strong>Пользователь:</strong> {{ document.user.name }}</p>
+   <p class="card-text"><strong>Дата:</strong> {{ document.created_date }}</p>
+   <p class="card-text"><strong>Статус:</strong> {% if document.is_cancelled %}отменён{% else %}активен{% endif %}</p>
+   <a href="{% url 'documents:list' %}" class="btn btn-outline-secondary">← к списку документов</a>
+  </div>
+ </div>
+ {% else %}
+ <h1 class="text-danger">Документ не найден</h1>
+ <a href="{% url 'documents:list' %}" class="btn btn-outline-secondary">← к списку документов</a>
+ {% endif %}
+{% endblock %}

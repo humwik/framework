@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if template %}{{ template.title }} – Doc Templates{% else %}Шаблон не найден – Doc Templates{% endif %}{% endblock %}
+{% block content %}
+ {% if template %}
+ <div class="card">
+  <div class="card-body">
+   <h1 class="card-title">{{ template.title }}</h1>
+   <p class="card-text"><strong>ID:</strong> {{ template.id }}</p>
+   <p class="card-text"><strong>Категория:</strong> {{ template.category.name }}</p>
+   <p class="card-text"><strong>Статус:</strong> {% if template.is_published %}опубликован{% else %}черновик{% endif %}</p>
+   <p class="card-text"><strong>Поля:</strong></p>
+   <ul>
+    {% for field in template.fields %}
+     <li>{{ field|default:"Без названия" }}</li>
+    {% endfor %}
+   </ul>
+   <a href="{% url 'doctemplates:list' %}" class="btn btn-outline-secondary">← к списку шаблонов</a>
+  </div>
+ </div>
+ {% else %}
+ <h1 class="text-danger">Шаблон не найден</h1>
+ <a href="{% url 'doctemplates:list' %}" class="btn btn-outline-secondary">← к списку шаблонов</a>
+ {% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Документы – Doc Templates{% endblock %}
+{% block content %}
+ <h1>Документы</h1>
+ <ul class="list-group">
+  {% for document in documents %}
+   <li class="list-group-item">
+    <a href="{% url 'documents:detail' document.id %}">{{ document }}</a>
+    {% if document.is_cancelled %}<span class="badge bg-secondary">отменён</span>{% else %}<span class="badge bg-success">активен</span>{% endif %}
+   </li>
+  {% empty %}
+   <li class="list-group-item">Документы не найдены.</li>
+  {% endfor %}
+ </ul>
+{% endblock %}

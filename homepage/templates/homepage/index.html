@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Главная – Doc Templates{% endblock %}
+{% block content %}
+ <h1 class="display-4">Doc Templates</h1>
+ <p class="lead">Система шаблонов документов.</p>
+ <p>Основные разделы:</p>
+ <a href="{% url 'categories:list' %}" class="btn btn-primary me-2">Категории</a>
+ <a href="{% url 'doctemplates:list' %}" class="btn btn-secondary me-2">Шаблоны</a>
+ <a href="{% url 'documents:list' %}" class="btn btn-success">Документы</a>
+{% endblock %}
