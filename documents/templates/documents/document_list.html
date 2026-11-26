@@ -2,6 +2,7 @@
 {% block title %}Документы – Doc Templates{% endblock %}
 {% block content %}
  <h1>Документы</h1>
+ <a href="{% url 'documents:create' %}" class="btn btn-primary mb-3">Создать документ</a>
  <ul class="list-group">
   {% for document in documents %}
    <li class="list-group-item">
