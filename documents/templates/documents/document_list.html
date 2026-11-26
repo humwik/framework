@@ -5,7 +5,7 @@
  <ul class="list-group">
   {% for document in documents %}
    <li class="list-group-item">
-    <a href="{% url 'documents:detail' document.id %}">{{ document }}</a>
+    <a href="{% url 'documents:detail' document.id %}">Документ №{{ document.id }}</a>
     {% if document.is_cancelled %}<span class="badge bg-secondary">отменён</span>{% else %}<span class="badge bg-success">активен</span>{% endif %}
    </li>
   {% empty %}
