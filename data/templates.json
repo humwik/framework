@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "title": "Договор оказания услуг",
+    "category_id": 1,
+    "fields": [
+      "client",
+      "service",
+      "price",
+      "date"
+    ],
+    "is_published": true
+  },
+  {
+    "id": 2,
+    "title": "Акт выполненных работ",
+    "category_id": 2,
+    "fields": [
+      "client",
+      "work",
+      "amount"
+    ],
+    "is_published": true
+  },
+  {
+    "id": 3,
+    "title": "Приказ о приеме на работу",
+    "category_id": 3,
+    "fields": [
+      "employee",
+      "position",
+      "salary",
+      "start_date",
+      "department",
+      "manager",
+      "contract_number"
+    ],
+    "is_published": false
+  },
+  {
+    "id": 4,
+    "title": "Счет на оплату",
+    "category_id": 2,
+    "fields": [
+      "payer",
+      "amount",
+      "date"
+    ],
+    "is_published": true
+  }
+]
