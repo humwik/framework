@@ -1,31 +1,37 @@
-from templates import add_template, filter_templates_by_fields, sort_templates
+from models import Category, Template
+from models.templates import (
+    add_template,
+    filter_templates_by_fields,
+    publish_template,
+    sort_templates,
+)
+
+CATEGORY = Category(1, "Юридические")
 
 
-def make_template(template_id: int, fields: list[str]) -> dict:
-    return {
-        "id": template_id,
-        "title": f"Шаблон {template_id}",
-        "category_id": 1,
-        "fields": fields,
-        "is_published": True,
-    }
+def make_template(template_id: int, fields: list[str]) -> Template:
+    title = f"Шаблон {template_id}"
+    return Template(template_id, title, CATEGORY, fields, True)
 
 
 def test_add_template_creates_unpublished_template():
-    templates: list[dict] = []
-    template = add_template(templates, "Акт", 2, ["client", "amount"])
+    templates: list[Template] = []
+    template = add_template(templates, "Акт", CATEGORY, ["client", "amount"])
     assert len(templates) == 1
-    assert template["id"] == 1
-    assert template["is_published"] is False
+    assert template.id == 1
+    assert template.fields_count == 2
+    assert template.is_published is False
 
 
-def test_filter_templates_by_fields_keeps_large_templates():
-    templates = [make_template(1, ["a"]), make_template(2, ["a", "b", "c"])]
-    result = filter_templates_by_fields(templates, 2)
-    assert [template["id"] for template in result] == [2]
+def test_publish_template_changes_state():
+    templates = [Template(1, "Акт", CATEGORY, ["a"])]
+    assert publish_template(templates, 1) is True
+    assert templates[0].is_published is True
 
 
-def test_sort_templates_by_fields_descending():
-    templates = [make_template(1, ["a"]), make_template(2, ["a", "b", "c"])]
-    result = sort_templates(templates)
-    assert [template["id"] for template in result] == [2, 1]
+def test_filter_and_sort_templates():
+    small = make_template(1, ["a"])
+    large = make_template(2, ["a", "b", "c"])
+    templates = [small, large]
+    assert filter_templates_by_fields(templates, 2) == [large]
+    assert sort_templates(templates)[0] is large
