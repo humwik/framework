@@ -1,1 +1,9 @@
-﻿
+﻿from django.contrib import admin
+from users.models import User
+
+
+@admin.register(User)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "email")
+    search_fields = ("name", "email")
+    ordering = ("name",)

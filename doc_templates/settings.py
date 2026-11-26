@@ -15,11 +15,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "homepage",
-    "categories",
-    "doctemplates",
-    "documents",
-    "users",
+    "homepage.apps.HomepageConfig",
+    "categories.apps.CategoriesConfig",
+    "doctemplates.apps.DoctemplatesConfig",
+    "documents.apps.DocumentsConfig",
+    "users.apps.UsersConfig",
 ]
 
 MIDDLEWARE = [
