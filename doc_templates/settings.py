@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "categories",
     "doctemplates",
     "documents",
+    "users",
 ]
 
 MIDDLEWARE = [

@@ -10,7 +10,7 @@
    <p class="card-text"><strong>Статус:</strong> {% if template.is_published %}опубликован{% else %}черновик{% endif %}</p>
    <p class="card-text"><strong>Поля:</strong></p>
    <ul>
-    {% for field in template.fields %}
+    {% for field in template.fields_list %}
      <li>{{ field|default:"Без названия" }}</li>
     {% endfor %}
    </ul>
