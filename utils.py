@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from datetime import date, datetime
 
 
@@ -30,6 +31,6 @@ def input_date(prompt: str) -> date:
             print("Введите дату в формате ДД.ММ.ГГГГ")
 
 
-def next_id(records: list[dict]) -> int:
+def next_id(ids: Iterable[int]) -> int:
     """Вернуть свободный идентификатор для новой записи."""
-    return max((record["id"] for record in records), default=0) + 1
+    return max(ids, default=0) + 1
