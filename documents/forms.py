@@ -13,16 +13,10 @@ class DocumentForm(forms.ModelForm):
         }
         widgets = {
             "template": forms.Select(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": "Выберите шаблон",
-                }
+                attrs={"class": "form-control"}
             ),
             "user": forms.Select(
-                attrs={
-                    "class": "form-control",
-                    "placeholder": "Выберите пользователя",
-                }
+                attrs={"class": "form-control"}
             ),
             "created_date": forms.DateInput(
                 attrs={
@@ -32,3 +26,8 @@ class DocumentForm(forms.ModelForm):
                 }
             ),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["template"].empty_label = "Выберите шаблон"
+        self.fields["user"].empty_label = "Выберите пользователя"
