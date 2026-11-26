@@ -19,11 +19,7 @@ class DocumentForm(forms.ModelForm):
                 attrs={"class": "form-control"}
             ),
             "created_date": forms.DateInput(
-                attrs={
-                    "type": "date",
-                    "class": "form-control",
-                    "placeholder": "Выберите дату",
-                }
+                attrs={"type": "date", "class": "form-control"}
             ),
         }
 
